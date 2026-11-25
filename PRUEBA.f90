@@ -1,3 +1,7 @@
 PROGRAM main
     WRITE(*,*) "Hola, Mundo"
-END PROGRAM ma
+END PROGRAM 
+
+SUBROUTINE calculo()
+    
+END SUBROUTINE
