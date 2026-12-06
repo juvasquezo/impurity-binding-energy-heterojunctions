@@ -4,13 +4,13 @@ program main
   implicit none
 
   ! Parámetros de la simulación (Pozo cuántico de CdTe / CdMgTe)
-  integer, parameter  :: N = 1001
+  integer, parameter  :: N = 10001
   real(dp), parameter :: z_min = -250.0_dp   ! [Å]
   real(dp), parameter :: z_max =  250.0_dp   ! [Å]
   real(dp), parameter :: Lw    =  100.0_dp   ! Ancho del pozo [Å]
-  real(dp), parameter :: V0    =  105.0_dp   ! Altura de la barrera [meV]
-  real(dp), parameter :: m_eff =  0.096_dp   ! Masa efectiva del electrón en CdTe
-  real(dp), parameter :: eps_r =  10.2_dp    ! Permitividad relativa en CdTe
+  real(dp), parameter :: V0    =  250.0_dp   ! Altura de la barrera GaAs/AlGaAs [meV]
+  real(dp), parameter :: m_eff =  0.067_dp   ! Masa efectiva del electrón en GaAs
+  real(dp), parameter :: eps_r =  13.18_dp   ! Permitividad relativa en GaAs
 
   ! Arreglos espaciales y resultados
   real(dp) :: z(N), V(N), chi(N), dz
