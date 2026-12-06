@@ -3,5 +3,5 @@ PROGRAM main
 END PROGRAM 
 
 SUBROUTINE calculo()
-    
+
 END SUBROUTINE
