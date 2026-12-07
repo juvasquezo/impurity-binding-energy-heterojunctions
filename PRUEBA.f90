@@ -1,3 +1,3 @@
 PROGRAM main
     WRITE(*,*) "Hola, Mundo"
-END PROGRAM ma
+END PROGRAM main

@@ -1,0 +1,14 @@
+module mod_constantes
+  implicit none
+  public
+
+  integer, parameter  :: dp = selected_real_kind(15, 307)
+
+  ! Constantes individuales en unidades (meV, Å, fs, e)
+  real(dp), parameter :: pi    = 3.14159265358979323846_dp
+  real(dp), parameter :: hbar  = 658.2119569_dp      ! [meV * fs]
+  real(dp), parameter :: m0    = 56.856301_dp     ! [meV * fs^2 / Å^2]
+  real(dp), parameter :: e_chg = 1.0_dp              ! [e] (no usar 'e' sola para no confundir)
+  real(dp), parameter :: eps_0  = 5.5263494e-6_dp     ! [e^2 / (meV * Å)]
+  
+end module mod_constantes

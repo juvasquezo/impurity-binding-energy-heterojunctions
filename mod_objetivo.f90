@@ -1,6 +1,6 @@
 module mod_objetivo
   use mod_constantes
-  use mod_integral
+  use mod_integrales
   use mod_potencia_inv
   implicit none
   private
