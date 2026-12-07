@@ -19,6 +19,7 @@ $(TARGET): $(SRCS)
 run: $(TARGET)
 	./$(TARGET)
 	$(OCTAVE) graficar_figuras.m
+	$(OCTAVE) graficar_resumen_energia.m
 
 clean:
 	rm -f $(TARGET) *.o *.mod *.txt *.png

@@ -9,9 +9,16 @@ program main
   ! Parámetros físicos del sistema CdTe / Cd_0.9Mn_0.1Te del libro (Figs. 5.3 - 5.7)
   real(dp), parameter :: m_eff = 0.096_dp    ! Masa efectiva en CdTe
   real(dp), parameter :: eps_r = 10.6_dp     ! Permitividad relativa en CdTe
+  real(dp), parameter :: F_kVcm = 0.0_dp   ! Campo eléctrico en kV/cm (prueba 0, 25, 50, 100) 
   real(dp), parameter :: V0    = 111.1_dp    ! Altura de la barrera [meV]
   real(dp), parameter :: L_bar = 200.0_dp    ! Ancho de cada barrera [Å]
   real(dp), parameter :: dz    = 0.5_dp      ! Paso espacial [Å]
+  real(dp), allocatable :: chi_all(:,:)
+  real(dp) :: rd_lista(3)
+  integer  :: j
+  real(dp) :: rd_pozo(3), lam_pozo(3)
+
+
 
   ! Anchos de pozo para las Figuras 5.6 y 5.7
   integer, parameter :: N_W = 11
@@ -91,6 +98,37 @@ program main
   close(u_out)
   print *, "  [3] Barrido de posicion rd (Figs. 5.4 y 5.5) completado."
 
+    ! 1E. Funcion de onda con el donador DENTRO del pozo (borde izq., centro, borde der.)
+  rd_pozo = [ 205.0_dp, 230.0_dp, 255.0_dp ]
+  allocate(chi_all(N,3))
+
+  do j = 1, 3
+    r_d = rd_pozo(j)
+    call configurar_sistema(z, V, N, m_eff, eps_r, r_d)
+    call barrido(energia_para_lambda, 30.0_dp, 280.0_dp, 35, a_br, b_br, ierr)
+    call seccion_dorada(energia_para_lambda, a_br, b_br, 1.0e-6_dp, 100, lam_opt, E_opt, niter, ierr)
+    call calcular_integrales_2D(z, N, r_d, lam_opt, I1, I2, I3, I4)
+    call resolver_potencia_inversa(z, V, N, m_eff, eps_r, I1, I2, I3, I4, E_con, chi)
+    chi_all(:,j) = chi
+    lam_pozo(j)  = lam_opt
+    print '(A, F7.1, A, F8.2, A, F9.4, A)', "  rd = ", r_d, " A: lam = ", lam_opt, " A, E = ", E_opt, " meV"
+  end do
+
+  open(newunit=u_out, file="chi_pozo.txt", status="replace", action="write")
+  write(u_out, '(A)') "# z[A]   V[meV]   chi(rd=205)   chi(rd=230)   chi(rd=255)"
+  do i = 1, N
+    write(u_out, '(5ES18.8)') z(i), V(i), chi_all(i,1), chi_all(i,2), chi_all(i,3)
+  end do
+  close(u_out)
+
+  open(newunit=u_out, file="lambda_pozo.txt", status="replace", action="write")
+  write(u_out, '(A)') "# rd[A]   lambda[A]"
+  do j = 1, 3
+    write(u_out, '(2ES18.8)') rd_pozo(j), lam_pozo(j)
+  end do
+  close(u_out)
+  deallocate(chi_all)
+
   deallocate(z, V, chi, I2, I4)
 
   ! =========================================================================
@@ -139,7 +177,10 @@ contains
       else
         V_arr(idx) = V_bar
       end if
+        V_arr(idx) =V_arr(idx) + 0.1_dp * F_kVcm * z_arr(idx)  ! Agregar efecto del campo eléctrico
+
     end do
   end subroutine construir_malla
+  
 
 end program main
