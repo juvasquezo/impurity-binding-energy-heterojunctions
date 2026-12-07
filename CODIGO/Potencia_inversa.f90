@@ -10,25 +10,27 @@ contains
   !===========================================================================
   ! 1. FUNCTION: Devuelve SOLO la energía E_sol (para el optimizador de lambda)
   !===========================================================================
-  function energia_potencia_inversa(z, V, N, m_eff, eps_r, I1, I2, I3, I4) result(E_sol)
+  function energia_potencia_inversa(z, V, N, m_eff, eps_r, I1, I2, I3, I4, sigma) result(E_sol)
     integer, intent(in)  :: N
-    real(dp), intent(in) :: z(N), V(N), m_eff, eps_r, I1, I2(N), I3, I4(N)
+    real(dp), intent(in) :: z(N), V(N), m_eff, eps_r, I1, I2(N), I3, I4(N), sigma
     real(dp) :: E_sol
     real(dp) :: chi_temp(N) ! Arreglo temporal que se descarta al salir
 
 
+
+
     ! SISTEMA DE LA FORMA aX''+ b(ze_chg**2)""X' + q 
-    call resolver_potencia_inversa(z, V, N, m_eff, eps_r, I1, I2, I3, I4, E_sol, chi_temp)
+    call resolver_potencia_inversa(z, V, N, m_eff, eps_r, I1, I2, I3, I4, E_sol, chi_temp, sigma)
   end function energia_potencia_inversa
 
   !===========================================================================
   ! 2. SUBROUTINE: Calcula y devuelve TANTO E_sol COMO el vector chi(1:N)
   !===========================================================================
-  subroutine resolver_potencia_inversa(z, V, N, m_eff, eps_r, I1, I2, I3, I4, E_sol, chi)
+  subroutine resolver_potencia_inversa(z, V, N, m_eff, eps_r, I1, I2, I3, I4, E_sol, chi, sigma)
     integer, intent(in)   :: N
-    real(dp), intent(in)  :: z(N), V(N), m_eff, eps_r, I1, I2(N), I3, I4(N)
+    real(dp), intent(in)  :: z(N), V(N), m_eff, eps_r, I1, I2(N), I3, I4(N),sigma
     real(dp), intent(out) :: E_sol, chi(N)
-    real(dp) :: Ckin, Ccoul, P_i, Q_i, a(N), b(N), c(N), dz, sigma, mult(N), b_star(N), w(N), y(N), E_viejo, tol
+    real(dp) :: Ckin, Ccoul, P_i, Q_i, a(N), b(N), c(N), dz, mult(N), b_star(N), w(N), y(N), E_viejo, tol
     integer :: i, j, max_iter
 
     Ckin  = (hbar**2)/(2.0_dp*m_eff*m0)
@@ -39,7 +41,6 @@ contains
     mult  = 0.0_dp
     b_star= 0.0_dp
     dz    = z(2)-z(1)
-    sigma  = minval(V)-50.0_dp
     chi = 0.0_dp
     chi(2:N-1) = 1.0_dp / sqrt(real(N - 2, dp))
 
