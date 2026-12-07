@@ -49,7 +49,7 @@ program main
     prob_total = sum(chi**2) * dz
 
     print *, "=========================================================="
-    print *, "  SIMULACION POZO CUANTICO 1D (CdTe, Lw = 100 A)"
+    print *, "  SIMULACION POZO CUANTICO 1D (GaAs, Lw = 100 A)"
     print *, "=========================================================="
     print '(A, F12.6, A)', "  Energia del estado base (E1) : ", E_sol, " meV"
     print '(A, F12.6)',    "  Energia analitica exacta     :    33.661556 meV"
