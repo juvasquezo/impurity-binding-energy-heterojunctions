@@ -13,20 +13,16 @@ lam = L(:,2);
 nombres = {'Donor near left well edge', ...
            'Donor at well centre', ...
            'Donor near right well edge'};
-estilos = {'ko-', 'ko-', 'ko-'};
-rellenos = {'k', 'w', [0.5 0.5 0.5]};
-lineas = {'-', '--', ':'};
 
 P    = d(:,3:5).^2;                % |chi|^2 [A^-1]
 ymax = 1.15*max(P(:));
 Vesc = V / max(V) * ymax;
 
 figure(7);
-set(gcf, 'Position', [100, 100, 900, 950]);
+set(gcf, 'Position', [100, 100, 900, 750]);
 
-% --- Paneles 1 a 3: una posicion del donador por panel ---
 for k = 1:3
-  subplot(4, 1, k);
+  subplot(3, 1, k);
   plot(z, Vesc, 'k--', 'LineWidth', 1.2);
   hold on;
   plot(z, P(:,k), 'k-', 'LineWidth', 1.6);
@@ -35,8 +31,13 @@ for k = 1:3
     legend('V(z) (relative scale)', '|\Psi(\rho=0,z)|^2', 'Donor position', ...
            'Location', 'northeast');
   end
+  if k == 3
+    xlabel('z (A)  (0 = well centre)', 'FontSize', 12);
+  end
   ylabel('|\Psi|^2 (A^{-1})', 'FontSize', 11);
   title(sprintf('%s (\\lambda = %.1f A)', nombres{k}, lam(k)), 'FontSize', 11);
   xlim([-180 180]); ylim([0 ymax]); grid on;
 end
 
+print('-dpng', '-r200', 'prob_pozo.png');
+disp('Imagen generada: prob_pozo.png');
